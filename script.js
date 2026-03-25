@@ -5,6 +5,11 @@
 'use strict';
 
 // =============================================
+// BACKEND API BASE URL
+// =============================================
+const API_BASE = 'http://localhost:5000/api';
+
+// =============================================
 // LOADER
 // =============================================
 window.addEventListener('load', () => {
@@ -257,44 +262,87 @@ const fadeObserver = new IntersectionObserver(entries => {
 fadeEls.forEach(el => fadeObserver.observe(el));
 
 // =============================================
-// CART TOAST
+// CART — In-memory cart + Toast
 // =============================================
 let toastTimer;
-function addToCart(name, price) {
+let cart = [];
+
+function showToast(msg, duration = 3000) {
   const toast = document.getElementById('cartToast');
-  const msg   = document.getElementById('cartToastMsg');
-  msg.textContent = `"${name}" added — ₹${price}`;
+  const msgEl = document.getElementById('cartToastMsg');
+  msgEl.textContent = msg;
   toast.classList.add('show');
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), duration);
+}
+
+function addToCart(name, price) {
+  const existing = cart.find(i => i.name === name);
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({ name, price, quantity: 1 });
+  }
+  showToast(`"${name}" added — ₹${price}`);
 }
 window.addToCart = addToCart;
 
 // =============================================
-// CONTACT FORM
+// CONTACT / RESERVATION FORM  →  Backend API
 // =============================================
 const contactForm = document.getElementById('contactForm');
-contactForm.addEventListener('submit', (e) => {
+contactForm.addEventListener('submit', async (e) => {
   e.preventDefault();
-  const btn = document.getElementById('submitBtn');
+  const btn      = document.getElementById('submitBtn');
   const origText = btn.textContent;
-  btn.textContent = '✅ Reservation Confirmed!';
-  btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
-  btn.disabled = true;
-  setTimeout(() => {
-    btn.textContent = origText;
-    btn.style.background = '';
-    btn.disabled = false;
-    contactForm.reset();
-  }, 3500);
 
-  // Show success toast
-  const toast = document.getElementById('cartToast');
-  const msg   = document.getElementById('cartToastMsg');
-  msg.textContent = '🎉 Your table has been reserved!';
-  toast.classList.add('show');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => toast.classList.remove('show'), 4000);
+  // Collect form values
+  const payload = {
+    full_name:        document.getElementById('name').value.trim(),
+    email:            document.getElementById('email').value.trim(),
+    phone:            document.getElementById('phone').value.trim(),
+    guests:           document.getElementById('guests').value.trim(),
+    preferred_date:   document.getElementById('date').value,
+    special_requests: document.getElementById('message').value.trim(),
+  };
+
+  // Basic client-side check
+  if (!payload.full_name || !payload.email) {
+    showToast('⚠️ Please enter your name and email.');
+    return;
+  }
+
+  btn.textContent  = '⏳ Sending...';
+  btn.disabled     = true;
+
+  try {
+    const res  = await fetch(`${API_BASE}/reservations`, {
+      method:  'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body:    JSON.stringify(payload),
+    });
+    const json = await res.json();
+
+    if (res.ok && json.success) {
+      btn.textContent   = '✅ Reservation Confirmed!';
+      btn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+      showToast('🎉 Your table has been reserved!', 5000);
+      contactForm.reset();
+      setTimeout(() => {
+        btn.textContent      = origText;
+        btn.style.background = '';
+        btn.disabled         = false;
+      }, 4000);
+    } else {
+      throw new Error(json.error || 'Reservation failed');
+    }
+  } catch (err) {
+    console.error('Reservation error:', err);
+    showToast(`❌ ${err.message}`, 5000);
+    btn.textContent  = origText;
+    btn.style.background = '';
+    btn.disabled     = false;
+  }
 });
 
 // =============================================
