@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virat's Cafe – Where Every Sip Tells a Story</title>
+  <meta name="description" content="Virat's Cafe – A premium cafe experience with handcrafted coffees, artisan pastries, and a cozy ambiance you'll love." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;900&family=Inter:wght@300;400;500;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ===== LOADER ===== -->
+  <div id="loader" class="loader">
+    <div class="loader-cup">
+      <div class="cup-body"></div>
+      <div class="cup-steam s1"></div>
+      <div class="cup-steam s2"></div>
+      <div class="cup-steam s3"></div>
+    </div>
+    <p class="loader-text">Brewing your experience...</p>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-brand">
+      <span class="brand-icon">☕</span>
+      <span class="brand-name">Virat's <em>Cafe</em></span>
+    </div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#menu" class="nav-link">Menu</a></li>
+      <li><a href="#specials" class="nav-link">Specials</a></li>
+      <li><a href="#gallery" class="nav-link">Gallery</a></li>
+      <li><a href="#contact" class="nav-link">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn-reserve nav-cta">Reserve a Table</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero" id="home">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-content">
+      <p class="hero-tagline">✦ Est. 2020 · Premium Café Experience</p>
+      <h1 class="hero-title">
+        Welcome to<br />
+        <span class="hero-name">Virat's Cafe</span>
+      </h1>
+      <p class="hero-sub">Where every sip tells a story and every bite creates a memory.</p>
+      <div class="hero-btns">
+        <a href="#menu" class="btn-primary" id="exploreMenu">Explore Menu</a>
+        <a href="#about" class="btn-outline">Our Story</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" data-target="150">0</span><span>+</span><p>Menu Items</p></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="5000">0</span><span>+</span><p>Happy Guests</p></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><span class="stat-num" data-target="6">0</span><span></span><p>Years Brewing</p></div>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <span class="scroll-dot"></span>
+      <span class="scroll-text">Scroll Down</span>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section class="about" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual">
+          <div class="about-img-frame">
+            <div class="about-img-inner">
+              <div class="about-img-placeholder">
+                <span class="about-img-icon">☕</span>
+                <span class="about-img-label">Since 2020</span>
+              </div>
+            </div>
+            <div class="about-badge">
+              <span class="badge-icon">🏆</span>
+              <div>
+                <strong>Best Café</strong>
+                <small>City Awards 2024</small>
+              </div>
+            </div>
+          </div>
+          <div class="about-floater f1">Arabica<br/>Beans</div>
+          <div class="about-floater f2">Organic<br/>Milk</div>
+        </div>
+        <div class="about-text">
+          <p class="section-tag">Our Story</p>
+          <h2 class="section-title">A Passion Brewed <br/><em>With Love</em></h2>
+          <p class="about-para">Virat's Cafe was born from a simple dream — to create a space where people could slow down, savour great coffee, and feel at home. What started as a small corner shop in 2020 has grown into the city's most beloved cafe destination.</p>
+          <p class="about-para">We source only the finest Arabica beans from the misty highlands, roasted fresh every morning. Every cup is a craft, every dish a celebration.</p>
+          <div class="about-features">
+            <div class="feature-pill">🌿 Organic Ingredients</div>
+            <div class="feature-pill">☕ Single Origin Coffee</div>
+            <div class="feature-pill">🍞 Freshly Baked Daily</div>
+            <div class="feature-pill">🌍 Ethically Sourced</div>
+          </div>
+          <a href="#menu" class="btn-primary">Discover Our Menu</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MENU ===== -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <p class="section-tag center">Our Menu</p>
+      <h2 class="section-title center">Crafted with <em>Passion</em></h2>
+      <p class="section-sub center">Explore our handcrafted selection of beverages and artisan food.</p>
+
+      <!-- Category Tabs -->
+      <div class="menu-tabs" id="menuTabs">
+        <button class="tab-btn active" data-cat="coffee" id="tabCoffee">☕ Coffee</button>
+        <button class="tab-btn" data-cat="tea" id="tabTea">🍵 Tea</button>
+        <button class="tab-btn" data-cat="food" id="tabFood">🍽 Food</button>
+        <button class="tab-btn" data-cat="desserts" id="tabDesserts">🍰 Desserts</button>
+      </div>
+
+      <!-- Menu Cards Grid — 3D Card Effect -->
+      <div class="menu-grid" id="menuGrid">
+
+        <!-- COFFEE ITEMS -->
+        <div class="menu-card-3d" data-cat="coffee">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-img coffee-1"></div>
+              <div class="card-body">
+                <span class="card-badge">Bestseller</span>
+                <h3 class="card-title">Signature Cappuccino</h3>
+                <p class="card-desc">Rich espresso with velvety steamed milk and a perfect foam rosette.</p>
+                <div class="card-footer">
+                  <span class="card-price">₹180</span>
+                  <button class="btn-add" onclick="addToCart('Signature Cappuccino', 180)">Add +</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card-3d" data-cat="coffee">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-img coffee-2"></div>
+              <div class="card-body">
+                <span class="card-badge new">New</span>
+                <h3 class="card-title">Cold Brew Reserve</h3>
+                <p class="card-desc">18-hour steeped cold brew with a smooth, chocolatey finish.</p>
+                <div class="card-footer">
+                  <span class="card-price">₹220</span>
+                  <button class="btn-add" onclick="addToCart('Cold Brew Reserve', 220)">Add +</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card-3d" data-cat="coffee">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-img coffee-3"></div>
+              <div class="card-body">
+                <h3 class="card-title">Flat White</h3>
+                <p class="card-desc">Double ristretto with silky micro-foam milk, an Aussie classic.</p>
+                <div class="card-footer">
+                  <span class="card-price">₹160</span>
+                  <button class="btn-add" onclick="addToCart('Flat White', 160)">Add +</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card-3d" data-cat="coffee">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-img coffee-4"></div>
+              <div class="card-body">
+                <span class="card-badge">Popular</span>
+                <h3 class="card-title">Dalgona Whip</h3>
+                <p class="card-desc">Whipped coffee cloud served over chilled milk – a visual delight.</p>
+                <div class="card-footer">
+                  <span class="card-price">₹200</span>
+                  <button class="btn-add" onclick="addToCart('Dalgona Whip', 200)">Add +</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- TEA ITEMS -->
+        <div class="menu-card-3d" data-cat="tea" style="display:none">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-img tea-1"></div>
+              <div class="card-body">
+                <span class="card-badge">Bestseller</span>
+                <h3 class="card-title">Masala Chai</h3>
+                <p class="card-desc">Traditional Indian spiced tea with ginger, cardamom, and cinnamon.</p>
+                <div class="card-footer">
+                  <span class="card-price">₹80</span>
+                  <button class="btn-add" onclick="addToCart('Masala Chai', 80)">Add +</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card-3d" data-cat="tea" style="display:none">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-img tea-2"></div>
+              <div class="card-body">
+                <h3 class="card-title">Matcha Latte</h3>
+                <p class="card-desc">Ceremonial grade matcha whisked with oat milk and a hint of honey.</p>
+                <div class="card-footer">
+                  <span class="card-price">₹190</span>
+                  <button class="btn-add" onclick="addToCart('Matcha Latte', 190)">Add +</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card-3d" data-cat="tea" style="display:none">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-img tea-3"></div>
+              <div class="card-body">
+                <span class="card-badge new">New</span>
+                <h3 class="card-title">Butterfly Pea Tea</h3>
+                <p class="card-desc">Magical colour-changing floral tea, served hot or iced.</p>
+                <div class="card-footer">
+                  <span class="card-price">₹150</span>
+                  <button class="btn-add" onclick="addToCart('Butterfly Pea Tea', 150)">Add +</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card-3d" data-cat="tea" style="display:none">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-img tea-4"></div>
+              <div class="card-body">
+                <h3 class="card-title">Chamomile Dreams</h3>
+                <p class="card-desc">Soothing chamomile blended with lavender and raw honey.</p>
+                <div class="card-footer">
+                  <span class="card-price">₹130</span>
+                  <button class="btn-add" onclick="addToCart('Chamomile Dreams', 130)">Add +</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- FOOD ITEMS -->
+        <div class="menu-card-3d" data-cat="food" style="display:none">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-img food-1"></div>
+              <div class="card-body">
+                <span class="card-badge">Bestseller</span>
+                <h3 class="card-title">Avocado Toast</h3>
+                <p class="card-desc">Sourdough with smashed avo, poached egg, chilli flakes & microgreens.</p>
+                <div class="card-footer">
+                  <span class="card-price">₹280</span>
+                  <button class="btn-add" onclick="addToCart('Avocado Toast', 280)">Add +</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card-3d" data-cat="food" style="display:none">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-img food-2"></div>
+              <div class="card-body">
+                <h3 class="card-title">Eggs Benedict</h3>
+                <p class="card-desc">Classic hollandaise on toasted English muffins with smoked salmon.</p>
+                <div class="card-footer">
+                  <span class="card-price">₹320</span>
+                  <button class="btn-add" onclick="addToCart('Eggs Benedict', 320)">Add +</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card-3d" data-cat="food" style="display:none">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-img food-3"></div>
+              <div class="card-body">
+                <span class="card-badge new">New</span>
+                <h3 class="card-title">Paneer Bruschetta</h3>
+                <p class="card-desc">Indian spiced cottage cheese on crispy baguette with herb chutney.</p>
+                <div class="card-footer">
+                  <span class="card-price">₹240</span>
+                  <button class="btn-add" onclick="addToCart('Paneer Bruschetta', 240)">Add +</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card-3d" data-cat="food" style="display:none">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-img food-4"></div>
+              <div class="card-body">
+                <h3 class="card-title">Croissant Sandwich</h3>
+                <p class="card-desc">Buttery croissant stuffed with brie, turkey, and Dijon mustard.</p>
+                <div class="card-footer">
+                  <span class="card-price">₹260</span>
+                  <button class="btn-add" onclick="addToCart('Croissant Sandwich', 260)">Add +</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- DESSERT ITEMS -->
+        <div class="menu-card-3d" data-cat="desserts" style="display:none">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-img dessert-1"></div>
+              <div class="card-body">
+                <span class="card-badge">Bestseller</span>
+                <h3 class="card-title">Tiramisu</h3>
+                <p class="card-desc">Classic Italian dessert with espresso-soaked ladyfingers and mascarpone.</p>
+                <div class="card-footer">
+                  <span class="card-price">₹220</span>
+                  <button class="btn-add" onclick="addToCart('Tiramisu', 220)">Add +</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card-3d" data-cat="desserts" style="display:none">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-img dessert-2"></div>
+              <div class="card-body">
+                <span class="card-badge new">New</span>
+                <h3 class="card-title">Choco Lava Cake</h3>
+                <p class="card-desc">Warm dark chocolate cake with a gooey flowing centre. Served with ice cream.</p>
+                <div class="card-footer">
+                  <span class="card-price">₹250</span>
+                  <button class="btn-add" onclick="addToCart('Choco Lava Cake', 250)">Add +</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card-3d" data-cat="desserts" style="display:none">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-img dessert-3"></div>
+              <div class="card-body">
+                <h3 class="card-title">Crème Brûlée</h3>
+                <p class="card-desc">Silky vanilla custard with a perfectly torched caramelised sugar crust.</p>
+                <div class="card-footer">
+                  <span class="card-price">₹230</span>
+                  <button class="btn-add" onclick="addToCart('Crème Brûlée', 230)">Add +</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="menu-card-3d" data-cat="desserts" style="display:none">
+          <div class="card-inner">
+            <div class="card-front">
+              <div class="card-img dessert-4"></div>
+              <div class="card-body">
+                <h3 class="card-title">Mango Cheesecake</h3>
+                <p class="card-desc">No-bake cheesecake layered with fresh Alphonso mango compote.</p>
+                <div class="card-footer">
+                  <span class="card-price">₹210</span>
+                  <button class="btn-add" onclick="addToCart('Mango Cheesecake', 210)">Add +</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SPECIALS BANNER ===== -->
+  <section class="specials" id="specials">
+    <div class="specials-overlay"></div>
+    <div class="container specials-content">
+      <p class="section-tag center light">Chef's Specials</p>
+      <h2 class="section-title center light">Today's <em>Featured</em> Picks</h2>
+      <div class="specials-grid">
+        <div class="special-card" id="specialCard1">
+          <div class="special-icon">🌅</div>
+          <h3>Breakfast Combo</h3>
+          <p>Any coffee + Avocado Toast. The perfect morning start.</p>
+          <span class="special-price">₹399 <del>₹460</del></span>
+        </div>
+        <div class="special-card special-featured" id="specialCard2">
+          <div class="special-ribbon">Chef's Pick</div>
+          <div class="special-icon">⭐</div>
+          <h3>Virat's Signature Set</h3>
+          <p>Cappuccino + Tiramisu + Croissant Sandwich – the ultimate indulgence.</p>
+          <span class="special-price">₹599 <del>₹700</del></span>
+        </div>
+        <div class="special-card" id="specialCard3">
+          <div class="special-icon">🌙</div>
+          <h3>Evening Retreat</h3>
+          <p>Cold Brew + Choco Lava Cake. Wind down in style.</p>
+          <span class="special-price">₹449 <del>₹470</del></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GALLERY ===== -->
+  <section class="gallery" id="gallery">
+    <div class="container">
+      <p class="section-tag center">Gallery</p>
+      <h2 class="section-title center">Moments at <em>Virat's</em></h2>
+      <p class="section-sub center">A peek into our cozy world of coffee, food, and good vibes.</p>
+      <div class="gallery-grid">
+        <div class="gallery-item gi-1" id="gi1"><div class="gallery-overlay"><span>Artisan Coffee</span></div></div>
+        <div class="gallery-item gi-2" id="gi2"><div class="gallery-overlay"><span>Cozy Ambiance</span></div></div>
+        <div class="gallery-item gi-3" id="gi3"><div class="gallery-overlay"><span>Fresh Pastries</span></div></div>
+        <div class="gallery-item gi-4" id="gi4"><div class="gallery-overlay"><span>Latte Art</span></div></div>
+        <div class="gallery-item gi-5" id="gi5"><div class="gallery-overlay"><span>Garden Seating</span></div></div>
+        <div class="gallery-item gi-6" id="gi6"><div class="gallery-overlay"><span>Evening Vibes</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials">
+    <div class="container">
+      <p class="section-tag center">What Guests Say</p>
+      <h2 class="section-title center">Loved by <em>Thousands</em></h2>
+      <div class="testimonial-track" id="testimonialTrack">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Hands down the best cappuccino in the city. The ambiance is so warm and inviting — I spend entire mornings here!"</p>
+          <div class="reviewer"><span class="reviewer-avatar">R</span><div><strong>Rohit Sharma</strong><small>Coffee Enthusiast</small></div></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Virat's Cafe is my happy place. The Tiramisu is absolutely divine and the staff always makes you feel at home."</p>
+          <div class="reviewer"><span class="reviewer-avatar" style="background:#f59e0b">A</span><div><strong>Ananya Gupta</strong><small>Food Blogger</small></div></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"The Virat's Signature Set is worth every penny. Perfect blend of flavours. I keep coming back every weekend!"</p>
+          <div class="reviewer"><span class="reviewer-avatar" style="background:#10b981">K</span><div><strong>Karan Mehta</strong><small>Regular Customer</small></div></div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p>"Best cold brew I've ever had. The atmosphere is electric — great music, great food, and great company. Highly recommend!"</p>
+          <div class="reviewer"><span class="reviewer-avatar" style="background:#8b5cf6">S</span><div><strong>Sneha Pillai</strong><small>Cafe Hopper</small></div></div>
+        </div>
+      </div>
+      <div class="testimonial-dots" id="testimonialDots"></div>
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <p class="section-tag center">Get In Touch</p>
+      <h2 class="section-title center">Reserve Your <em>Table</em></h2>
+      <p class="section-sub center">Book a table or reach out to us for any queries. We'd love to hear from you.</p>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <div class="info-card" id="infoCard1">
+            <span class="info-icon">📍</span>
+            <div>
+              <h4>Find Us</h4>
+              <p>42, Coffee Lane, Jubilee Hills,<br/>Hyderabad – 500033</p>
+            </div>
+          </div>
+          <div class="info-card" id="infoCard2">
+            <span class="info-icon">🕐</span>
+            <div>
+              <h4>Opening Hours</h4>
+              <p>Mon – Fri: 7:00 AM – 10:00 PM<br/>Sat – Sun: 8:00 AM – 11:00 PM</p>
+            </div>
+          </div>
+          <div class="info-card" id="infoCard3">
+            <span class="info-icon">📞</span>
+            <div>
+              <h4>Call Us</h4>
+              <p>+91 98765 43210<br/>+91 87654 32109</p>
+            </div>
+          </div>
+          <div class="info-card" id="infoCard4">
+            <span class="info-icon">✉️</span>
+            <div>
+              <h4>Email Us</h4>
+              <p>hello@viratscafe.in<br/>reservations@viratscafe.in</p>
+            </div>
+          </div>
+        </div>
+        <form class="contact-form" id="contactForm">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" placeholder="Your Name" required />
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" placeholder="you@email.com" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="phone">Phone</label>
+              <input type="tel" id="phone" placeholder="+91 XXXXX XXXXX" />
+            </div>
+            <div class="form-group">
+              <label for="guests">No. of Guests</label>
+              <select id="guests">
+                <option value="">Select Guests</option>
+                <option>1 – 2</option>
+                <option>3 – 4</option>
+                <option>5 – 6</option>
+                <option>7+</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label for="date">Preferred Date & Time</label>
+            <input type="datetime-local" id="date" />
+          </div>
+          <div class="form-group">
+            <label for="message">Special Requests</label>
+            <textarea id="message" rows="4" placeholder="Any special arrangements, dietary needs..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary w-full" id="submitBtn">Reserve My Table ☕</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand-icon">☕</span>
+        <span class="brand-name">Virat's <em>Cafe</em></span>
+        <p>Where Every Sip Tells A Story</p>
+        <div class="social-links">
+          <a href="#" class="social-btn" id="socialIG" aria-label="Instagram">📸</a>
+          <a href="#" class="social-btn" id="socialFB" aria-label="Facebook">📘</a>
+          <a href="#" class="social-btn" id="socialTW" aria-label="Twitter">🐦</a>
+          <a href="#" class="social-btn" id="socialYT" aria-label="YouTube">▶️</a>
+        </div>
+      </div>
+      <div class="footer-links-group">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h4>Our Menu</h4>
+        <ul>
+          <li><a href="#menu">Coffee</a></li>
+          <li><a href="#menu">Tea</a></li>
+          <li><a href="#menu">Food</a></li>
+          <li><a href="#menu">Desserts</a></li>
+        </ul>
+      </div>
+      <div class="footer-links-group">
+        <h4>Visit Us</h4>
+        <ul>
+          <li>42, Coffee Lane</li>
+          <li>Jubilee Hills, Hyderabad</li>
+          <li>+91 98765 43210</li>
+          <li>hello@viratscafe.in</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Virat's Cafe. All rights reserved. Made with ☕ & ❤️</p>
+    </div>
+  </footer>
+
+  <!-- ===== CART TOAST ===== -->
+  <div class="cart-toast" id="cartToast">
+    <span class="cart-toast-icon">🛒</span>
+    <span id="cartToastMsg">Item added to cart!</span>
+  </div>
+
+  <!-- ===== BACK TO TOP ===== -->
+  <button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
